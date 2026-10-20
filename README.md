@@ -10,13 +10,13 @@ Use these records to test an analysis or train a model. Any approval rates or co
 
 ## Notebook workflow
 
-Run the notebooks in numerical order from the repository root:
+Follow the [environment setup](docs/environment.md), then run the first two notebooks from the repository root.
 
 1. `01_generate_dataset.ipynb` creates `kmut_dataset.csv`, the 50,000-record synthetic input dataset.
 2. `02_kmut_analysis.ipynb` reads that CSV and covers exploration, feature engineering, modelling, clustering, anomaly detection, coverage-gap analysis, and the TF-IDF policy Q&A example.
 3. `03_load_and_use_models.ipynb` is a separate loader guide for a `kmut_models.pkl` bundle placed beside the notebook.
 
-The generated CSV and model bundle are not stored in this repository, so start with the generator before opening the analysis notebook.
+The first two notebooks complete the analysis without a model bundle. The optional loader needs a separate bundle. See [generated files and loader checks](docs/artifact-handling.md) before running it.
 
 ---
 
@@ -26,7 +26,7 @@ The generated CSV and model bundle are not stored in this repository, so start w
 |------|------|---------|-------------|
 | `kmut_dataset.csv` | 50,000 | 44 | Raw applicant dataset |
 | `kmut_ml_dataset.csv` | 50,000 | 53 | ML-ready dataset with engineered features |
-| `kmut_coverage_gap.csv` | 35 | 7 | District-level coverage analysis |
+| `kmut_coverage_gap.csv` | 35 | 8 | District totals and two [coverage measures](docs/synthetic-data-notes.md#two-ways-to-count-the-gap) |
 | `kmut_model_results.csv` | 7 | 5 | ML model comparison results |
 | `kmut_rag_system.json` | - | - | GenAI RAG knowledge base & test queries |
 
@@ -104,7 +104,7 @@ The generated CSV and model bundle are not stored in this repository, so start w
 | Total Approved | 20,975 (41.9%) |
 | Total Benefit Disbursed | Rs. 26.12 Crores |
 | Avg Processing Time | 37.6 days |
-| Coverage Gap | 9,819 eligible but unapplied |
+| Eligible households that did not apply | 9,819 |
 | Anomalies Detected | 2,500 (5%) |
 | Districts Covered | 35 |
 
