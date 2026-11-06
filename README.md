@@ -4,7 +4,7 @@
 
 This dataset contains **50,000 synthetic records** simulating applicant data for the **Kalaignar Magalir Urimai Thittam (KMUT)** — a Tamil Nadu Government scheme that provides **Rs. 1,000/month** to eligible female heads of households.
 
-The data is synthetically generated to realistically reflect Tamil Nadu's demographic, socioeconomic, and administrative characteristics, based on publicly available scheme documentation.
+Use these records to test an analysis or train a model. Any approval rates or coverage gaps you calculate describe the simulated households only.
 
 ---
 
